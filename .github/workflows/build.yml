@@ -1,0 +1,18 @@
+name: Compilar VST3 (Windows)
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: cmake -B build -A x64
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AzA-REVERSA-FX-PRO-VST3-Windows
+          path: build/AzAReversa_artefacts/Release/VST3
+          if-no-files-found: error
